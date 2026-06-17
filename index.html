@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GalleryPro - premium responsive image gallery web app built with HTML, CSS, and JavaScript." />
+  <title>GalleryPro | Premium Image Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="loader" id="loader">
+    <div class="loader-ring"></div>
+    <p>Loading GalleryPro...</p>
+  </div>
+
+  <button class="scroll-top" id="scrollTopBtn" aria-label="Scroll to top">↑</button>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#hero" class="logo">Gallery<span>Pro</span></a>
+      <nav class="nav" id="navMenu" aria-label="Main navigation">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#categories" class="nav-link">Categories</a>
+        <a href="#featured" class="nav-link">Featured</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-slides" id="heroSlides"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content container">
+        <div class="hero-copy">
+          <span class="eyebrow">Premium Visual Storytelling</span>
+          <h1>Discover stunning images for modern creative projects.</h1>
+          <p>Browse curated photo collections across nature, technology, travel, food, and animals with a refined gallery interface.</p>
+          <p class="hero-highlight">Includes 500+ stunning images across 5 categories.</p>
+          <div class="hero-actions">
+            <a href="#gallery-filter" class="btn btn-primary">Explore Collection</a>
+            <a href="#featured" class="btn btn-secondary">View Featured</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-controls">
+        <button class="slider-btn" id="prevSlide" aria-label="Previous slide">‹</button>
+        <button class="slider-btn" id="nextSlide" aria-label="Next slide">›</button>
+      </div>
+      <div class="hero-dots" id="heroDots"></div>
+    </section>
+
+    <section class="welcome section" id="welcome">
+      <div class="container welcome-grid">
+        <div class="welcome-card glass-card animate" data-animate="fade-up">
+          <span class="eyebrow">Welcome</span>
+          <h2>Elegant gallery experiences for every device.</h2>
+          <p>Discover beautiful collections of images across multiple categories through an elegant, responsive, and interactive gallery experience built using modern web technologies.</p>
+        </div>
+        <div class="welcome-visual animate" data-animate="fade-left">
+          <div class="highlight-card">
+            <h3>Crafted for portfolios</h3>
+            <p>Clean design, modern interactions, and polished visual hierarchy create a professional showcase worthy of internship submissions and resume projects.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats section" id="stats">
+      <div class="container stats-grid">
+        <div class="stat-card glass-card animate" data-animate="fade-up">
+          <h3><span class="counter" data-target="500">0</span>+</h3>
+          <p>High-quality Images</p>
+        </div>
+        <div class="stat-card glass-card animate" data-animate="fade-up" data-delay="0.1s">
+          <h3><span class="counter" data-target="5">0</span></h3>
+          <p>Image Categories</p>
+        </div>
+        <div class="stat-card glass-card animate" data-animate="fade-up" data-delay="0.2s">
+          <h3><span class="counter" data-target="100">0</span>%</h3>
+          <p>Responsive Design</p>
+        </div>
+        <div class="stat-card glass-card animate" data-animate="fade-up" data-delay="0.3s">
+          <h3><span class="counter" data-target="10">0</span>+</h3>
+          <p>Interactive Features</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="search-filter section" id="categories">
+      <div class="container section-header animate" data-animate="fade-up">
+        <span class="eyebrow">Search & Filter</span>
+        <h2>Find the perfect photo in seconds.</h2>
+      </div>
+      <div class="container filter-panel animate" data-animate="fade-up" data-delay="0.1s">
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="Search images, categories, or image title..." aria-label="Search images" />
+          <button aria-label="Search">🔍</button>
+        </div>
+        <div class="filter-buttons" id="categoryButtons"></div>
+      </div>
+    </section>
+
+    <section class="gallery section" id="gallery">
+      <div class="container section-header animate" data-animate="fade-up">
+        <span class="eyebrow">Image Collection</span>
+        <h2>Carefully curated gallery with immersive hover interactions.</h2>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <section class="featured section" id="featured">
+      <div class="container section-header animate" data-animate="fade-up">
+        <span class="eyebrow">Featured Collection</span>
+        <h2>Premium showcase of best category images.</h2>
+      </div>
+      <div class="container featured-grid">
+        <article class="feature-card glass-card animate" data-animate="fade-up">
+          <div class="feature-image" style="background-image: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80');"></div>
+          <div class="feature-copy">
+            <p class="category">Nature</p>
+            <h3>Forest Sunrise Symphony</h3>
+            <p>Calm, natural landscapes with luminous light and premium detail.</p>
+          </div>
+        </article>
+        <article class="feature-card glass-card animate" data-animate="fade-up" data-delay="0.1s">
+          <div class="feature-image" style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80');"></div>
+          <div class="feature-copy">
+            <p class="category">Technology</p>
+            <h3>Future-Ready Tech Detail</h3>
+            <p>Vibrant tech visuals designed for modern digital products and UI presentations.</p>
+          </div>
+        </article>
+        <article class="feature-card glass-card animate" data-animate="fade-up" data-delay="0.2s">
+          <div class="feature-image" style="background-image: url('https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=80');"></div>
+          <div class="feature-copy">
+            <p class="category">Travel</p>
+            <h3>Destination Moments</h3>
+            <p>Adventure-ready compositions that invite users to discover new places.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about section" id="about">
+      <div class="container section-header animate" data-animate="fade-up">
+        <span class="eyebrow">About Project</span>
+        <h2>Designed to impress recruiters and internship evaluators.</h2>
+      </div>
+      <div class="container about-grid">
+        <div class="about-copy glass-card animate" data-animate="fade-right">
+          <h3>Purpose</h3>
+          <p>This project demonstrates a polished frontend gallery experience built with HTML, CSS, and JavaScript. It emphasizes responsiveness, accessibility, and modern UI interactions.</p>
+          <h3>Features</h3>
+          <ul>
+            <li>Responsive hero slider and filterable gallery</li>
+            <li>Smooth animations and professional layout</li>
+            <li>Lightbox image viewer with keyboard navigation</li>
+          </ul>
+        </div>
+        <div class="tech-cards animate" data-animate="fade-left">
+          <div class="tech-card glass-card">
+            <h4>HTML5</h4>
+            <p>Semantic markup for structure and accessibility.</p>
+          </div>
+          <div class="tech-card glass-card">
+            <h4>CSS3</h4>
+            <p>Responsive styling, glassmorphism, and smooth transitions.</p>
+          </div>
+          <div class="tech-card glass-card">
+            <h4>JavaScript</h4>
+            <p>Dynamic filtering, animation control and lightbox behavior.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact">
+      <div class="container section-header animate" data-animate="fade-up">
+        <span class="eyebrow">Contact</span>
+        <h2>Connect or leave a note about the project.</h2>
+      </div>
+      <div class="container contact-grid">
+        <div class="contact-info glass-card animate" data-animate="fade-right">
+          <h3>Get in touch</h3>
+          <p>Use the form to share internship opportunities, portfolio feedback, or collaboration ideas.</p>
+          <div class="contact-details">
+            <p><strong>Email:</strong> hello@gallerypro.com</p>
+            <p><strong>Location:</strong> Remote-friendly showcase</p>
+          </div>
+        </div>
+        <form class="contact-form glass-card animate" data-animate="fade-left" aria-label="Contact form">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Your name" required />
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="your@email.com" required />
+          <label for="message">Message</label>
+          <textarea id="message" rows="5" placeholder="Tell me about your request..."></textarea>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#hero" class="logo footer-logo">Gallery<span>Pro</span></a>
+        <p>Modern image gallery for frontend portfolios, internship submissions, and landing page presentations.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#featured">Featured</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <div class="social-icons">
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="GitHub">GH</a>
+          <a href="#" aria-label="Twitter">Tw</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 GalleryPro. Built with HTML, CSS, and JavaScript.</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">×</button>
+    <div class="lightbox-content">
+      <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous image">‹</button>
+      <div class="lightbox-panel">
+        <img src="" alt="" id="lightboxImage" />
+        <div class="lightbox-meta">
+          <p class="lightbox-category" id="lightboxCategory"></p>
+          <h3 id="lightboxTitle"></h3>
+          <p class="lightbox-count" id="lightboxCount"></p>
+        </div>
+      </div>
+      <button class="lightbox-nav next" id="lightboxNext" aria-label="Next image">›</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
