@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # GalleryPro
 
 A premium, modern, and responsive image gallery web application built with **HTML5**, **CSS3**, and **JavaScript**.
@@ -66,3 +67,6 @@ No build tools or backend are required — the project runs with static frontend
 ---
 
 GalleryPro is designed as a portfolio-ready frontend web application for internship submissions, GitHub showcases, and resume projects.
+=======
+# image-gallery-project
+>>>>>>> b68ab83f344a0ab10e1f8bfec91cc551b854c51b
